@@ -1,0 +1,434 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+:root {
+  --primary-blue: #007bff;
+  --hover-blue: #005fcc;
+
+  --bg-color: #f4f6f9;
+  --header-bg: #ffffff;
+  --card-bg: #ffffff;
+
+  --text-black: #1b1b1b;
+  --tab-inactive: #6c757d;
+  --completed-gray: #8c8c8c;
+
+  --border-shadow: rgba(0, 0, 0, 0.1);
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-color);
+}
+.header {
+  width: 100%;
+  height: 70px;
+  padding: 15px 25px;
+  background-color: var(--header-bg);
+  box-shadow: 0 6px 20px var(--border-shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+
+  .logo {
+    display: flex;
+    align-items: center;
+  }
+
+  img {
+    width: 45px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .tabs {
+    flex: 1;
+    ul {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      a {
+        text-decoration: none;
+        color: var(--primary-blue);
+        font-weight: 500;
+        font-size: 15px;
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: var(--hover-blue);
+          text-decoration: underline;
+        }
+
+        &:active {
+          opacity: 0.8;
+        }
+      }
+    }
+  }
+
+  .add button {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    background-color: var(--primary-blue);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.25);
+
+    &:hover {
+      background-color: var(--hover-blue);
+      box-shadow: 0 4px 12px rgba(0, 123, 255, 0.35);
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: scale(0.98);
+      box-shadow: 0 1px 4px rgba(0, 123, 255, 0.2);
+    }
+
+    &:focus {
+      outline: 2px solid var(--primary-blue);
+      outline-offset: 2px;
+    }
+  }
+}
+
+// Form Section
+.form {
+  width: 100%;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 25px;
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px var(--border-shadow);
+  display: none;
+  animation: slideDown 0.3s ease;
+
+  .form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+
+    h3 {
+      font-size: 20px;
+      color: var(--text-black);
+      margin: 0;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--tab-inactive);
+      transition: color 0.3s ease;
+      padding: 0;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        color: var(--text-black);
+      }
+    }
+  }
+
+  input {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+    &:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+    }
+
+    &::placeholder {
+      color: var(--tab-inactive);
+    }
+  }
+
+  .form-buttons {
+    display: flex;
+    gap: 12px;
+
+    button {
+      flex: 1;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn {
+      background-color: var(--primary-blue);
+      color: white;
+      box-shadow: 0 2px 8px rgba(0, 123, 255, 0.25);
+
+      &:hover {
+        background-color: var(--hover-blue);
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.35);
+        transform: translateY(-2px);
+      }
+
+      &:active {
+        transform: scale(0.98);
+        box-shadow: 0 1px 4px rgba(0, 123, 255, 0.2);
+      }
+    }
+
+    .cancel-btn {
+      background-color: #f0f0f0;
+      color: var(--text-black);
+      border: 1px solid #ddd;
+
+      &:hover {
+        background-color: #e8e8e8;
+        border-color: #bbb;
+      }
+
+      &:active {
+        transform: scale(0.98);
+      }
+    }
+  }
+}
+
+// Animation for form slide down
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// List Section
+.list {
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 0 20px 30px;
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  li {
+    padding: 15px 20px;
+    background-color: var(--card-bg);
+    border-radius: 5px;
+    box-shadow: 0 2px 8px var(--border-shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 4px 12px var(--border-shadow);
+      transform: translateY(-2px);
+    }
+
+    &.completed {
+      opacity: 0.7;
+
+      p {
+        text-decoration: line-through;
+        color: var(--completed-gray);
+      }
+    }
+
+    p {
+      flex: 1;
+      color: var(--text-black);
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+
+      button {
+        padding: 6px 12px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+
+        &.edit {
+          background-color: #28a745;
+          color: white;
+
+          &:hover {
+            background-color: #218838;
+            transform: scale(1.05);
+          }
+        }
+
+        &.delete {
+          background-color: #dc3545;
+          color: white;
+
+          &:hover {
+            background-color: #c82333;
+            transform: scale(1.05);
+          }
+        }
+
+        &.complete {
+          background-color: var(--primary-blue);
+          color: white;
+
+          &:hover {
+            background-color: var(--hover-blue);
+            transform: scale(1.05);
+          }
+        }
+      }
+    }
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--tab-inactive);
+    font-size: 16px;
+  }
+}
+
+// Footer Section
+.footer {
+  width: 100%;
+  margin-top: auto;
+  padding: 40px 25px 20px;
+  background: linear-gradient(135deg, #1b1b1b 0%, #2d2d2d 100%);
+  color: #ffffff;
+  box-shadow: 0 -4px 15px var(--border-shadow);
+
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+
+  .footer-section {
+    h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--primary-blue);
+    }
+
+    p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #cccccc;
+      margin: 6px 0;
+    }
+
+    ul {
+      list-style: none;
+      li {
+        margin: 8px 0;
+        a {
+          text-decoration: none;
+          color: #cccccc;
+          font-size: 13px;
+          transition: color 0.3s ease;
+
+          &:hover {
+            color: var(--primary-blue);
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+
+  .footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 12px;
+    color: #999999;
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+// Main Container
+main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    height: auto;
+    gap: 15px;
+    padding: 15px;
+
+    .tabs ul {
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+  }
+
+  .form,
+  .list {
+    max-width: 95%;
+    padding: 15px;
+  }
+
+  .list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+
+    .actions {
+      width: 100%;
+      justify-content: flex-end;
+    }
+  }
+}

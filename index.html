@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <!-- Header Section -->
+      <section class="header">
+        <div class="logo">
+          <img src="to-do-list-icon-free-vector.webp" alt="logo" />
+        </div>
+        <div class="tabs">
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/complete.html">Completed</a></li>
+            <li><a href="/remain.html">Remaining</a></li>
+          </ul>
+        </div>
+        <div class="add"><button id="addBtn">Add</button></div>
+      </section>
+
+      <!-- Form Section -->
+      <section class="form">
+        <form id="todoForm">
+          <div class="form-header">
+            <h3>Add New Task</h3>
+            <button type="button" class="close-btn" id="closeFormBtn">×</button>
+          </div>
+          <input
+            type="text"
+            id="todoInput"
+            placeholder="Enter your to-do task..."
+            required
+          />
+          <div class="form-buttons">
+            <button type="submit" class="submit-btn">Add Task</button>
+            <button type="button" class="cancel-btn" id="cancelFormBtn">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- List Section -->
+      <section class="list">
+        <ul id="todoList">
+          <!-- To-do items will be added here dynamically -->
+          <li>
+            <p>Complete project documentation</p>
+            <div class="actions">
+              <button class="complete">Complete</button>
+              <button class="edit">Edit</button>
+              <button class="delete">Delete</button>
+            </div>
+          </li>
+          <li>
+            <p>Review code for bugs and improvements</p>
+            <div class="actions">
+              <button class="complete">Complete</button>
+              <button class="edit">Edit</button>
+              <button class="delete">Delete</button>
+            </div>
+          </li>
+        </ul>
+        <div class="empty-state" id="emptyState">
+          <p>No tasks yet. Add one to get started!</p>
+        </div>
+      </section>
+
+      <!-- Footer Section -->
+      <section class="footer">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>About</h4>
+            <p>
+              A simple and efficient to-do list app to manage your daily tasks
+              and boost productivity.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="complete.html">Completed</a></li>
+              <li><a href="remain.html">Remaining</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Contact</h4>
+            <p>Email: info@todoapp.com</p>
+            <p>Phone: +1 (555) 123-4567</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 To-Do List App. All rights reserved.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Remaining Tasks - To-Do List App</title>
+    <link rel="stylesheet" href="remainstyle.css" />
+  </head>
+  <body>
+    <main>
+      <!-- Header Section -->
+      <section class="header">
+        <div class="logo">
+          <img src="to-do-list-icon-free-vector.webp" alt="logo" />
+        </div>
+        <div class="tabs">
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/complete.html">Completed</a></li>
+            <li><a href="/remain.html" class="active">Remaining</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Remaining Section -->
+      <section class="remaining-section">
+        <div class="remaining-header">
+          <h2>Remaining Tasks</h2>
+          <p class="task-count" id="remainingCount">2 tasks remaining</p>
+        </div>
+
+        <!-- Remaining List -->
+        <section class="remaining-list">
+          <ul id="remainingList">
+            <!-- Remaining items will be added here dynamically -->
+            <li class="remaining-item">
+              <div class="priority high">!</div>
+              <p>Complete project documentation</p>
+              <span class="deadline">Due: Nov 20, 2025</span>
+              <div class="actions">
+                <button class="complete">Complete</button>
+                <button class="edit">Edit</button>
+                <button class="delete">Delete</button>
+              </div>
+            </li>
+            <li class="remaining-item">
+              <div class="priority medium">!</div>
+              <p>Review code for bugs and improvements</p>
+              <span class="deadline">Due: Nov 22, 2025</span>
+              <div class="actions">
+                <button class="complete">Complete</button>
+                <button class="edit">Edit</button>
+                <button class="delete">Delete</button>
+              </div>
+            </li>
+          </ul>
+          <div class="empty-state" id="emptyState">
+            <p>No remaining tasks! All tasks are completed. Great job!</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- Footer Section -->
+      <section class="footer">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>About</h4>
+            <p>
+              A simple and efficient to-do list app to manage your daily tasks
+              and boost productivity.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="complete.html">Completed</a></li>
+              <li><a href="remain.html">Remaining</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Contact</h4>
+            <p>Email: info@todoapp.com</p>
+            <p>Phone: +1 (555) 123-4567</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 To-Do List App. All rights reserved.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="remain.js"></script>
+  </body>
+</html>
